@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Verifikasi Grup</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center/cover;
+    height: 100vh;
+    color: white;
+}
+
+/* Center content */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.box {
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px;
+    width: 95%;
+    border: none;
+    border-radius: 5px;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* hidden form */
+#formPage {
+    display: none;
+}
+
+/* verified board */
+#verifiedBoard {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    border-radius: 10px;
+    width: 220px;
+}
+
+#verifiedBoard h3 {
+    margin-top: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Start Page -->
+<div id="startPage" class="center">
+    <div class="box">
+        <h1>Isi Anggota Group</h1>
+        <button onclick="masuk()">Masuk</button>
+    </div>
+</div>
+
+<!-- Form Page -->
+<div id="formPage" class="center">
+    <div class="box">
+        <h1>Isi Data</h1>
+        <input type="text" id="nama" placeholder="Nama">
+        <input type="date" id="tanggal">
+        <button onclick="verify()">Verify</button>
+    </div>
+</div>
+
+<!-- Verified List -->
+<div id="verifiedBoard">
+    <h3>Anggota Verified</h3>
+    <ul id="list"></ul>
+</div>
+
+<script>
+function masuk() {
+    document.getElementById("startPage").style.display = "none";
+    document.getElementById("formPage").style.display = "block";
+}
+
+function verify() {
+    let nama = document.getElementById("nama").value;
+    let tanggal = document.getElementById("tanggal").value;
+
+    if(nama === "" || tanggal === "") {
+        alert("Isi semua data!");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.textContent = nama;
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("nama").value = "";
+    document.getElementById("tanggal").value = "";
+}
+</script>
+
+</body>
+</html>
